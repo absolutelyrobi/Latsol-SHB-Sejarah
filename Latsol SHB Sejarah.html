@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi SHB Sejarah - Kerajaan Hindu-Buddha</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'fade-in-up': 'fadeInUp 0.5s ease-out',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen">
+
+  <!-- ================= SCREEN: START ================= -->
+  <div id="screen-start" class="min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="max-w-3xl w-full bg-slate-800 p-8 md:p-12 rounded-2xl shadow-2xl text-center border border-slate-700 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500"></div>
+      
+      <div class="mb-6 flex justify-center">
+         <svg class="w-20 h-20 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+      </div>
+      
+      <h1 class="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight text-white">
+        Simulasi SHB Sejarah
+      </h1>
+      <h2 class="text-lg md:text-xl text-orange-300 font-semibold mb-6">
+        Materi: Masa Pengaruh Hindu-Buddha di Nusantara
+      </h2>
+      
+      <div class="bg-slate-700/50 rounded-xl p-6 mb-8 text-left max-w-xl mx-auto border border-slate-600">
+        <h3 class="font-bold text-white mb-3">📋 Instruksi Latihan:</h3>
+        <ul class="list-disc pl-5 space-y-2 text-slate-300">
+          <li>Terdiri dari <strong>40 Soal Pilihan Ganda</strong> dan <strong>5 Soal Uraian</strong>.</li>
+          <li>Soal berbasis stimulus bacaan peristiwa sejarah dan peninggalan kerajaan.</li>
+          <li>Terdapat pembahasan otomatis setelah menjawab setiap soal pilihan ganda.</li>
+          <li>Pastikan membaca teks stimulus dengan saksama.</li>
+        </ul>
+      </div>
+
+      <button onclick="startQuiz()" class="bg-orange-600 hover:bg-orange-500 text-white font-bold py-4 px-10 rounded-full text-lg shadow-lg shadow-orange-500/30 transition transform hover:-translate-y-1">
+        Mulai Latihan Sekarang
+      </button>
+      
+      <p class="mt-8 text-xs text-slate-500">
+        Sumber: Diadaptasi dari Modul Latsol SHB Sejarah
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN: QUIZ ================= -->
+  <div id="screen-quiz" class="hidden min-h-screen py-8 px-4">
+    <div class="max-w-4xl mx-auto">
+      
+      <!-- Header & Progress -->
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <span id="quiz-category" class="text-xs font-bold uppercase tracking-wider text-orange-400 bg-orange-900/30 px-3 py-1 rounded-full">
+            Kategori
+          </span>
+        </div>
+        <div id="quiz-progress-text" class="text-sm font-semibold text-slate-400">
+          Soal 1 / 40
+        </div>
+      </div>
+      <div class="w-full bg-slate-800 rounded-full h-2 mb-8 overflow-hidden">
+        <div id="quiz-progress-bar" class="bg-gradient-to-r from-yellow-500 to-orange-500 h-2 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+      </div>
+
+      <!-- Main Card -->
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl shadow-xl overflow-hidden mb-6">
+        
+        <!-- Stimulus Box -->
+        <div class="bg-slate-700/30 p-5 md:p-8 border-b border-slate-700 text-slate-300">
+          <div class="flex gap-3 mb-3 items-center">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <h3 class="font-semibold text-white">Teks Stimulus</h3>
+          </div>
+          <p id="quiz-stimulus" class="whitespace-pre-wrap leading-relaxed text-sm md:text-base"></p>
+        </div>
+
+        <!-- Question Box -->
+        <div class="p-5 md:p-8">
+          <h2 id="quiz-question" class="text-xl md:text-2xl font-semibold mb-6 leading-snug text-white">
+            Pertanyaan
+          </h2>
+
+          <!-- Options -->
+          <div id="quiz-options" class="space-y-3">
+            <!-- Options will be injected here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback & Next Button -->
+      <div id="quiz-feedback-container" class="hidden animate-fade-in-up">
+        <div id="quiz-feedback-box" class="p-6 rounded-2xl border mb-6">
+          <div class="flex items-center gap-3 mb-2">
+            <div id="quiz-feedback-icon"></div>
+            <h3 id="quiz-feedback-title" class="font-bold text-lg"></h3>
+          </div>
+          <div class="pl-10">
+            <p id="quiz-feedback-text" class="opacity-90 leading-relaxed text-sm md:text-base"></p>
+          </div>
+        </div>
+
+        <div class="flex justify-end pb-12">
+          <button onclick="handleNextQuestion()" id="quiz-next-btn" class="bg-orange-600 hover:bg-orange-500 text-white px-8 py-3 rounded-full font-bold shadow-lg flex items-center gap-2 transition">
+            Soal Berikutnya
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= SCREEN: RESULT ================= -->
+  <div id="screen-result" class="hidden min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="max-w-2xl w-full bg-slate-800 p-8 md:p-12 rounded-3xl shadow-2xl text-center border border-slate-700">
+      
+      <h2 class="text-3xl font-bold mb-8 text-white">Latihan Selesai! 🎉</h2>
+      
+      <div class="relative w-48 h-48 mx-auto mb-8">
+        <svg class="w-full h-full" viewBox="0 0 36 36">
+          <path class="text-slate-700" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+          <path id="result-circle" class="text-orange-500" stroke-dasharray="0, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span id="result-score" class="text-5xl font-black text-white">0</span>
+          <span class="text-sm text-slate-400 mt-1">dari 100</span>
+        </div>
+      </div>
+
+      <div class="bg-slate-700/30 rounded-xl p-6 mb-8 border border-slate-600">
+        <p class="text-lg">
+          Kamu menjawab benar <strong id="result-correct" class="text-emerald-400 text-xl">0</strong> dari <strong id="result-total" class="text-blue-400 text-xl">40</strong> soal Pilihan Ganda.
+        </p>
+        <p id="result-message" class="mt-3 text-slate-400 italic">
+          Message
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button onclick="goToEssay()" class="bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transition">
+          Lanjut ke Soal Uraian 📝
+        </button>
+        <button onclick="startQuiz()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-8 rounded-full transition">
+          Ulangi Pilihan Ganda 🔄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN: ESSAY ================= -->
+  <div id="screen-essay" class="hidden min-h-screen py-10 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-3xl font-bold text-white mb-2">Bagian B: Soal Uraian</h2>
+          <p class="text-slate-400">Kerjakan soal-soal berikut dengan cermat dan teliti.</p>
+        </div>
+        <button onclick="toggleEssayAnswers()" id="essay-toggle-btn" class="border border-orange-500 text-orange-400 hover:bg-orange-500/10 px-5 py-2 rounded-full font-medium transition self-start">
+          Lihat Kunci Jawaban
+        </button>
+      </div>
+
+      <div id="essay-container" class="space-y-6">
+        <!-- Essays will be injected here -->
+      </div>
+
+      <div class="mt-10 mb-20 text-center">
+        <button onclick="goHome()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-8 rounded-full transition inline-flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          Kembali ke Beranda Utama
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stimulusHinduBuddha = "Masuknya Pengaruh Hindu-Buddha\n\nKontak budaya antara India dan Indonesia tampaknya telah terjadi sejak awal abad Masehi. Hal ini tampak pada bukti arkeologi berupa gerabah dengan pola hias rolet. Berbagai teori mencoba menjelaskan proses masuknya budaya ini.\n\nN.J. Krom mengemukakan Teori Waisya, yang menekankan peranan pedagang India yang menetap dan menikahi perempuan pribumi. Namun, teori ini memiliki kelemahan karena pedagang tidak menguasai bahasa Sanskerta dan huruf Pallawa.\n\nSebaliknya, J.C. van Leur mengemukakan Teori Brahmana, didasarkan pada sisa peninggalan kerajaan yang menggunakan bahasa Sanskerta dan huruf Pallawa, yang hanya dikuasai kaum Brahmana.\n\nF.D.K. Bosch mengkritik teori kolonisasi dan memunculkan Teori Arus Balik, di mana orang Nusantara sendiri yang aktif belajar ke India. Hal ini dibuktikan dengan adanya Prasasti Nalanda.\n\n(Sumber: Buku IPS Sejarah 1, hlm. 98-101)";
+
+    const stimulusKutai = "Kutai dan Tarumanagara\n\nKerajaan Kutai di Kalimantan Timur menandai masuknya masa sejarah di Indonesia dengan ditemukannya tujuh Prasasti Yupa berhuruf Pallawa dan berbahasa Sanskerta.\n\nYupa menyebutkan nama Kundungga (nama asli daerah) dan keturunannya yang berunsur India, yaitu Aswawarman dan Mulawarman.\n\nUpacara penyucian diri untuk masuk ke kasta tertentu bagi orang Indonesia disebut vratyastoma.\n\nDi Jawa Barat, Kerajaan Tarumanagara meninggalkan Prasasti Ciaruteun yang memuat perlambangan telapak kaki Raja Purnawarman yang disamakan dengan telapak kaki Dewa Wisnu.\n\nPrasasti Tugu menceritakan penggalian Sungai Chandrabhaga sepanjang 12 km untuk pengairan, pencegah banjir, dan transportasi.\n\n(Sumber: Buku IPS Sejarah 1, hlm. 106-109)";
+
+    const stimulusSriwijaya = "Kedatuan Sriwijaya\n\nSriwijaya merupakan kerajaan maritim yang berkembang pesat dan berpusat di Palembang. Strukturnya berbentuk Kedatuan, yang tercatat dalam Prasasti Telaga Batu. Prasasti ini unik karena berisi kutukan dan persumpahan bagi para pejabat agar tidak melakukan pembangkangan.\n\nTingkatan jabatan di Sriwijaya meliputi Datu, Parvvanda, Senapati (panglima), Nayaka (bendahara), hingga Dandanayaka (hakim).\n\nSriwijaya juga menjadi pusat agama Buddha di Asia Tenggara. Catatan pendeta Tiongkok I Tsing menyebutkan bahwa para pelajar Buddha dibimbing oleh seorang guru bernama Sakyakirti.\n\n(Sumber: Buku IPS Sejarah 1, hlm. 111-113)";
+
+    const stimulusMataram = "Mataram Kuno dan Medang Kamulan\n\nMataram Kuno di Jawa Tengah diperintah oleh dua wangsa besar yaitu Dinasti Sanjaya yang beragama Hindu dan Dinasti Syailendra yang beragama Buddha.\n\nHubungan toleransi terbangun, dibuktikan dengan pembangunan Candi Prambanan dan Candi Borobudur, serta perkawinan antara Rakai Pikatan dan Pramodhawardhani yang melahirkan sinkretisme Siwa-Buddha.\n\nAkibat letusan gunung berapi dan krisis politik, Mpu Sindok memindahkan pusat kerajaan ke Jawa Timur dan mendirikan Wangsa Isana.\n\nPada masa Raja Airlangga, kerajaan dibagi dua menjadi Janggala dan Panjalu (Kadiri) oleh Mpu Bharada untuk mencegah perang saudara.\n\n(Sumber: Buku IPS Sejarah 1, hlm. 116-120)";
+
+    const stimulusSinghasari = "Singhasari dan Majapahit\n\nKen Angrok mendirikan Kerajaan Singhasari setelah mengalahkan Kertajaya dari Kadiri dalam Pertempuran Ganter (1222 M).\n\nRaja Singhasari yang terkenal, Kertanegara, memiliki wawasan luas dan melancarkan Ekspedisi Pamalayu untuk menguasai jalur perdagangan strategis. Ia juga menolak tunduk kepada Kaisar Mongol Kublai Khan dengan merusak wajah utusannya.\n\nKerajaan Majapahit didirikan oleh Raden Wijaya setelah mengelabui tentara Mongol. Kejayaan Majapahit tercapai pada masa Hayam Wuruk dan Mahapatih Gajah Mada melalui Sumpah Palapa.\n\nMajapahit kemudian melemah akibat konflik internal berupa Perang Paregreg.\n\n(Sumber: Buku IPS Sejarah 1, hlm. 122-128)";
+
+    const stimulusSunda = "Sunda dan Bali\n\nKerajaan Sunda meninggalkan naskah kuno Sanghyang Siksa Kandang Karesian (1518 M) yang berisi ajaran kehidupan rumah tangga dan norma bermasyarakat.\n\nEkonomi Sunda bertumpu pada pelabuhan Kelapa dan Banten, dengan komoditas utama lada.\nDi Bali, kerajaan bercorak perpaduan Hindu dan budaya lokal. Prasasti Klungkung A (1072 M) membuktikan adanya sistem irigasi subak.\n\nPada tahun 1340, Bali ditaklukkan oleh tentara Majapahit yang dipimpin oleh Gajah Mada.\n\n(Sumber: Buku IPS Sejarah 1, hlm. 130-135)";
+
+    const stimulusPerubahan = "Perubahan dan Keberlanjutan\n\nBudaya masa Hindu-Buddha merupakan kelanjutan dari budaya prasejarah.\n\nStruktur desa dipimpin oleh dewan desa (wanua) yang kemudian berkembang menjadi watak dan akhirnya kadatuan.\n\nTradisi megalitik seperti punden berundak dan menhir kemudian berkembang menjadi dasar pembangunan candi dan simbol kekuatan kosmik Dewa Siwa.\n\n(Sumber: Buku IPS Sejarah 1, hlm. 102-105)";
+
+    const stimulusSosbud = "Sosial Budaya dan Sastra\n\nDalam agama Hindu terdapat pembagian kasta yaitu Brahmana, Ksatria, Waisya, dan Sudra.\n\nPada masa Majapahit, toleransi beragama berkembang dengan baik. Mpu Tantular menulis Kakawin Sutasoma yang memuat frasa terkenal \"Bhinneka Tunggal Ika\".\n\nDi wilayah Sunda, berkembang sastra lisan seperti Ciung Wanara dan Lutung Kasarung yang dikenal sebagai Carita Pantun.\n\n(Sumber: Buku IPS Sejarah 1, hlm. 128-133)";
+
+    // --- DATA SOAL PILIHAN GANDA (40 SOAL SEJARAH) ---
+    const questionsData = [
+      // Pengaruh Hindu Buddha
+      {
+        category: "Masuknya Pengaruh Hindu-Buddha", stimulus: stimulusHinduBuddha,
+        question: "1. Siapakah tokoh yang mengemukakan bahwa penyebaran budaya Hindu-Buddha dilakukan oleh kaum pedagang dari India?",
+        options: [{ key: "A", text: "C.C. Berg" }, { key: "B", text: "F.D.K. Bosch" }, { key: "C", text: "N.J. Krom" }, { key: "D", text: "J.C. van Leur" }, { key: "E", text: "J.L. Moens" }],
+        correct: "C", explanation: "N.J. Krom mengemukakan teori bahwa penyebaran budaya Hindu-Buddha dilakukan oleh golongan pedagang (Waisya) dari India."
+      },
+      {
+        category: "Masuknya Pengaruh Hindu-Buddha", stimulus: stimulusHinduBuddha,
+        question: "2. Kelemahan utama dari Teori Waisya jika dikaitkan dengan peninggalan prasasti awal di Nusantara adalah....",
+        options: [{ key: "A", text: "Pedagang dilarang menikah dengan kaum pribumi" }, { key: "B", text: "Kerajaan awal Nusantara tidak memiliki pelabuhan" }, { key: "C", text: "Candi di Nusantara memiliki bentuk yang berbeda" }, { key: "D", text: "Pedagang tidak menguasai huruf Pallawa kuno" }, { key: "E", text: "Bukti arkeologis awal hanya bercorak kemiliteran" }],
+        correct: "D", explanation: "Kaum pedagang umumnya tidak memiliki akses pendidikan untuk menguasai bahasa Sanskerta kuno dan huruf Pallawa yang ada di prasasti-prasasti."
+      },
+      {
+        category: "Masuknya Pengaruh Hindu-Buddha", stimulus: stimulusHinduBuddha,
+        question: "3. Berdasarkan Teori Brahmana, bukti terkuat bahwa kaum rohaniawanlah yang membawa budaya India ke Nusantara adalah...",
+        options: [{ key: "A", text: "Ditemukannya gerabah dengan pola hias rolet" }, { key: "B", text: "Penggunaan bahasa Sanskerta pada prasasti" }, { key: "C", text: "Adanya silsilah raja-raja India di Pulau Jawa" }, { key: "D", text: "Tradisi perkawinan antar kaum bangsawan" }, { key: "E", text: "Munculnya kisah Panji dalam sastra Jawa kuno" }],
+        correct: "B", explanation: "Penggunaan bahasa Sanskerta merupakan pengetahuan eksklusif yang biasanya hanya dikuasai oleh golongan rohaniawan atau Brahmana."
+      },
+      {
+        category: "Masuknya Pengaruh Hindu-Buddha", stimulus: stimulusHinduBuddha,
+        question: "4. Teori Arus Balik menyatakan bahwa bangsa Nusantara aktif belajar ke India. Bukti sejarah yang memperkuat argumen ini adalah...",
+        options: [{ key: "A", text: "Prasasti Canggal" }, { key: "B", text: "Prasasti Tugu" }, { key: "C", text: "Prasasti Yupa" }, { key: "D", text: "Prasasti Ciaruteun" }, { key: "E", text: "Prasasti Nalanda" }],
+        correct: "E", explanation: "Prasasti Nalanda menceritakan pembangunan wihara di India bagi mahasiswa Nusantara (Sriwijaya) yang belajar di sana."
+      },
+      {
+        category: "Masuknya Pengaruh Hindu-Buddha", stimulus: stimulusHinduBuddha,
+        question: "5. Menurut kritik F.D.K. Bosch terhadap Teori Kolonisasi, jika orang India yang membangun candi di Indonesia, maka seharusnya...",
+        options: [{ key: "A", text: "Relief candi menampilkan profil wajah orang India" }, { key: "B", text: "Bahasa sehari-hari masyarakat adalah bahasa Tamil" }, { key: "C", text: "Sistem kasta dihapuskan di seluruh Nusantara" }, { key: "D", text: "Tidak ada sinkretisme dengan budaya prasejarah" }, { key: "E", text: "Seluruh bangunan candi menghadap ke benua Asia" }],
+        correct: "A", explanation: "Menurut kritik F.D.K. Bosch, jika orang India yang membangun candi di Nusantara, seharusnya relief dan profil wajah pada candi menunjukkan ciri ras India."
+      },
+      // Kutai dan Tarumanagara
+      {
+        category: "Kutai dan Tarumanagara", stimulus: stimulusKutai,
+        question: "6. Prasasti peninggalan Kerajaan Kutai yang menjadi bukti tertulis pertama masa sejarah di Nusantara adalah...",
+        options: [{ key: "A", text: "Prasasti Tugu" }, { key: "B", text: "Prasasti Kebon Kopi" }, { key: "C", text: "Prasasti Yupa" }, { key: "D", text: "Prasasti Ciaruteun" }, { key: "E", text: "Prasasti Canggal" }],
+        correct: "C", explanation: "Tujuh tugu Prasasti Yupa peninggalan Kerajaan Kutai menjadi bukti tertulis pertama dan menandai berakhirnya masa prasejarah di Nusantara."
+      },
+      {
+        category: "Kutai dan Tarumanagara", stimulus: stimulusKutai,
+        question: "7. Raja pertama Kerajaan Kutai yang namanya masih merupakan nama asli Nusantara dan belum terpengaruh bahasa Sanskerta adalah...",
+        options: [{ key: "A", text: "Mulawarman" }, { key: "B", text: "Aswawarman" }, { key: "C", text: "Sanjaya" }, { key: "D", text: "Purnawarman" }, { key: "E", text: "Kundungga" }],
+        correct: "E", explanation: "Kundungga merupakan nama asli lokal Nusantara dan belum menggunakan akhiran 'warman' yang menunjukkan pengaruh kebudayaan India."
+      },
+      {
+        category: "Kutai dan Tarumanagara", stimulus: stimulusKutai,
+        question: "8. Fungsi utama dari upacara vratyastoma yang dikenal pada masa penyebaran ajaran Hindu di Nusantara adalah...",
+        options: [{ key: "A", text: "Upacara pengorbanan hewan ternak kepada dewa" }, { key: "B", text: "Upacara penyucian diri untuk masuk ke kasta tertentu" }, { key: "C", text: "Upacara penobatan raja baru di keraton kerajaan" }, { key: "D", text: "Upacara persembahan hasil panen untuk para brahmana" }, { key: "E", text: "Upacara pembukaan saluran irigasi yang baru dibangun" }],
+        correct: "B", explanation: "Upacara penyucian diri vratyastoma memungkinkan kaum elit pribumi dapat disucikan untuk bisa masuk ke dalam sistem kasta Hindu."
+      },
+      {
+        category: "Kutai dan Tarumanagara", stimulus: stimulusKutai,
+        question: "9. Pada masa Tarumanagara, kebijakan teknis yang dilakukan Raja Purnawarman sesuai isi Prasasti Tugu adalah...",
+        options: [{ key: "A", text: "Membangun pelabuhan dagang terbesar di Pulau Jawa" }, { key: "B", text: "Membebaskan pajak bagi masyarakat di wilayah pesisir" }, { key: "C", text: "Menjalin hubungan diplomatik maritim dengan Tiongkok" }, { key: "D", text: "Menggali Sungai Chandrabhaga untuk saluran pengairan" }, { key: "E", text: "Mengutus pasukan perang untuk menaklukkan Sriwijaya" }],
+        correct: "D", explanation: "Prasasti Tugu mencatat penggalian saluran Sungai Chandrabhaga dan Gomati sepanjang 12 km untuk kepentingan pengairan, transportasi, dan pencegahan banjir."
+      },
+      {
+        category: "Kutai dan Tarumanagara", stimulus: stimulusKutai,
+        question: "10. Perlambangan telapak kaki Raja Purnawarman yang terpahat pada Prasasti Ciaruteun disamakan dengan telapak kaki dewa...",
+        options: [{ key: "A", text: "Dewa Brahma" }, { key: "B", text: "Dewa Wisnu" }, { key: "C", text: "Dewa Indra" }, { key: "D", text: "Dewa Siwa" }, { key: "E", text: "Sang Buddha" }],
+        correct: "B", explanation: "Telapak kaki Raja Purnawarman pada peninggalan Prasasti Ciaruteun disamakan dengan telapak kaki Dewa Wisnu."
+      },
+      // Kedatuan Sriwijaya
+      {
+        category: "Kedatuan Sriwijaya", stimulus: stimulusSriwijaya,
+        question: "11. Ibu kota Kerajaan Sriwijaya pada masa awal perkembangannya banyak disepakati oleh para ahli sejarah berada di daerah...",
+        options: [{ key: "A", text: "Semenanjung Malaya" }, { key: "B", text: "Minangkabau" }, { key: "C", text: "Banten Girang" }, { key: "D", text: "Palembang" }, { key: "E", text: "Jambi" }],
+        correct: "D", explanation: "Bukti prasasti dan penelitian arkeologi menunjukkan pusat awal Sriwijaya berada di sekitar Palembang, Sumatra Selatan di tepi Sungai Musi."
+      },
+      {
+        category: "Kedatuan Sriwijaya", stimulus: stimulusSriwijaya,
+        question: "12. Berdasarkan struktur birokrasi Kedatuan Sriwijaya, posisi bendahara kerajaan dijabat oleh seseorang yang bergelar...",
+        options: [{ key: "A", text: "Senapati" }, { key: "B", text: "Nayaka" }, { key: "C", text: "Dandanayaka" }, { key: "D", text: "Parvvanda" }, { key: "E", text: "Yuvaraja" }],
+        correct: "B", explanation: "Dalam birokrasi pemerintahan Sriwijaya, bendahara kerajaan dijabat oleh pejabat yang diberi gelar Nayaka."
+      },
+      {
+        category: "Kedatuan Sriwijaya", stimulus: stimulusSriwijaya,
+        question: "13. Prasasti Telaga Batu memiliki fungsi khusus bagi menjaga stabilitas internal pemerintahan Sriwijaya, yaitu untuk...",
+        options: [{ key: "A", text: "Menetapkan pajak bagi kapal dagang internasional" }, { key: "B", text: "Meresmikan pembangunan wihara untuk kaum Buddha" }, { key: "C", text: "Memuat sumpah dan kutukan bagi pejabat pembangkang" }, { key: "D", text: "Menyatakan batas wilayah penaklukan Kerajaan Tarumanagara" }, { key: "E", text: "Mengabadikan silsilah raja-raja dari Dinasti Syailendra" }],
+        correct: "C", explanation: "Prasasti Telaga Batu berisi kalimat persumpahan dan kutukan bagi para pejabat yang berani berkhianat terhadap raja/kerajaan."
+      },
+      {
+        category: "Kedatuan Sriwijaya", stimulus: stimulusSriwijaya,
+        question: "14. Menurut catatan I Tsing, kualitas pendidikan agama Buddha di Sriwijaya sangat maju karena dibimbing langsung oleh...",
+        options: [{ key: "A", text: "Dapunta Hyang" }, { key: "B", text: "Samaragrawira" }, { key: "C", text: "Balaputradewa" }, { key: "D", text: "Jayanasa" }, { key: "E", text: "Sakyakirti" }],
+        correct: "E", explanation: "Sakyakirti adalah tokoh guru besar agama Buddha di Sriwijaya yang membimbing para pelajar sebelum melanjutkan studi ke India."
+      },
+      {
+        category: "Kedatuan Sriwijaya", stimulus: stimulusSriwijaya,
+        question: "15. Alasan utama yang membuat Kerajaan Sriwijaya berhasil meraih kejayaan ekonomi sebagai negara maritim adalah...",
+        options: [{ key: "A", text: "Menguasai lalu lintas pelayaran Selat Malaka dan Selat Sunda" }, { key: "B", text: "Memiliki kemampuan agraris penghasil beras terbesar" }, { key: "C", text: "Melakukan penaklukan darat hingga ke wilayah India" }, { key: "D", text: "Memonopoli penambangan emas di wilayah pedalaman" }, { key: "E", text: "Memproduksi uang logam gobog dalam jumlah besar" }],
+        correct: "A", explanation: "Sriwijaya meraih kejayaan maritim karena sukses menguasai jalur pelayaran perdagangan strategis yakni Selat Malaka dan Selat Sunda."
+      },
+      // Mataram Kuno dan Medang Kamulan
+      {
+        category: "Mataram Kuno", stimulus: stimulusMataram,
+        question: "16. Dua wangsa besar yang pernah memerintah secara beriringan di wilayah Kerajaan Mataram Kuno Jawa Tengah adalah...",
+        options: [{ key: "A", text: "Dinasti Sanjaya dan Dinasti Syailendra" }, { key: "B", text: "Dinasti Isana dan Dinasti Rajasa" }, { key: "C", text: "Dinasti Warmadewa dan Dinasti Sanjaya" }, { key: "D", text: "Dinasti Syailendra dan Dinasti Isana" }, { key: "E", text: "Dinasti Girindra dan Dinasti Rajasa" }],
+        correct: "A", explanation: "Dinasti Sanjaya (bercorak Hindu) dan Dinasti Syailendra (bercorak Buddha) memimpin secara beriringan di Jawa Tengah."
+      },
+      {
+        category: "Mataram Kuno", stimulus: stimulusMataram,
+        question: "17. Toleransi beragama pada masa Mataram Kuno mencapai puncaknya yang dibuktikan dengan peristiwa politik berupa...",
+        options: [{ key: "A", text: "Perjanjian damai dengan Kerajaan Sriwijaya di Prasasti Nalanda" }, { key: "B", text: "Pemindahan pusat pemerintahan ke wilayah pedalaman Jawa" }, { key: "C", text: "Perkawinan beda agama antara Rakai Pikatan dan Pramodhawardhani" }, { key: "D", text: "Penyerahan kekuasaan kepada golongan pendeta Buddha sepenuhnya" }, { key: "E", text: "Pembagian wilayah kerajaan menjadi bagian Hindu dan Buddha" }],
+        correct: "C", explanation: "Perkawinan antara Rakai Pikatan dari Wangsa Sanjaya (Hindu) dan Pramodhawardhani dari Wangsa Syailendra (Buddha) adalah bukti nyata toleransi antaragama."
+      },
+      {
+        category: "Mataram Kuno", stimulus: stimulusMataram,
+        question: "18. Runtuhnya Kerajaan Mataram di Jawa Tengah dan berpindahnya pusat kekuasaan ke Jawa Timur didorong oleh faktor alam berupa...",
+        options: [{ key: "A", text: "Banjir bandang dari Sungai Bengawan Solo" }, { key: "B", text: "Kekeringan ekstrem akibat kemarau panjang" }, { key: "C", text: "Badai laut yang menghancurkan pelabuhan" }, { key: "D", text: "Letusan gunung berapi yang menimbun candi" }, { key: "E", text: "Wabah penyakit yang menyebar di ibu kota" }],
+        correct: "D", explanation: "Letusan maha dahsyat gunung berapi (Gunung Merapi) yang menimbun peradaban dan candi di Jawa Tengah menjadi faktor alam perpindahan pusat kerajaan."
+      },
+      {
+        category: "Mataram Kuno", stimulus: stimulusMataram,
+        question: "19. Tindakan memecah wilayah kerajaan menjadi Janggala dan Panjalu untuk menghindari perang saudara dilakukan oleh raja...",
+        options: [{ key: "A", text: "Jayabaya" }, { key: "B", text: "Airlangga" }, { key: "C", text: "Mpu Sindok" }, { key: "D", text: "Kertajaya" }, { key: "E", text: "Dharmawangsa" }],
+        correct: "B", explanation: "Raja Airlangga membagi wilayah kerajaannya menjadi Janggala dan Panjalu (Kadiri) agar tidak terjadi konflik perebutan kekuasaan antar putranya."
+      },
+      {
+        category: "Mataram Kuno", stimulus: stimulusMataram,
+        question: "20. Resi atau pendeta yang mendapat tugas membagi wilayah Kerajaan Jawa Timur tersebut menjadi dua bagian adalah...",
+        options: [{ key: "A", text: "Mpu Panuluh" }, { key: "B", text: "Mpu Kanwa" }, { key: "C", text: "Mpu Tantular" }, { key: "D", text: "Mpu Sedah" }, { key: "E", text: "Mpu Bharada" }],
+        correct: "E", explanation: "Mpu Bharada adalah resi sakti yang mendapat titah Airlangga untuk melakukan ritual pembagian wilayah kerajaan."
+      },
+      // Singhasari dan Majapahit
+      {
+        category: "Singhasari & Majapahit", stimulus: stimulusSinghasari,
+        question: "21. Kekalahan Raja Kertajaya yang menandai runtuhnya Kerajaan Kadiri dan berdirinya Singhasari terjadi dalam peristiwa...",
+        options: [{ key: "A", text: "Ekspedisi Pamalayu" }, { key: "B", text: "Pertempuran Ganter" }, { key: "C", text: "Perang Bubat" }, { key: "D", text: "Pemberontakan Sadeng" }, { key: "E", text: "Perang Paregreg" }],
+        correct: "B", explanation: "Ken Angrok mengalahkan Raja Kertajaya dalam Pertempuran Ganter pada tahun 1222 M."
+      },
+      {
+        category: "Singhasari & Majapahit", stimulus: stimulusSinghasari,
+        question: "22. Sikap penolakan Raja Kertanegara terhadap utusan Kaisar Kublai Khan didasari oleh keyakinan bahwa...",
+        options: [{ key: "A", text: "Singhasari mendapat dukungan armada dari Kerajaan Sunda" }, { key: "B", text: "Dirinya adalah raja besar penguasa tanah Jawa yang merdeka" }, { key: "C", text: "Utusan Mongol memaksa masyarakat memeluk agama baru" }, { key: "D", text: "Kekuatan militer Mongol sudah hancur akibat cuaca buruk" }, { key: "E", text: "Mongol menuntut penguasaan perdagangan rempah" }],
+        correct: "B", explanation: "Kertanegara menolak keras tuntutan tunduk Mongol karena ia merasa Singhasari adalah sebuah kerajaan besar yang merdeka dan berdaulat penuh."
+      },
+      {
+        category: "Singhasari & Majapahit", stimulus: stimulusSinghasari,
+        question: "23. Keberhasilan Raden Wijaya mendirikan Kerajaan Majapahit sangat bergantung pada strategi cerdik berupa...",
+        options: [{ key: "A", text: "Menjalin pernikahan politik dengan putri Sriwijaya" }, { key: "B", text: "Memindahkan ibu kota ke wilayah pesisir" }, { key: "C", text: "Meminta bantuan militer dari Kerajaan Sunda" }, { key: "D", text: "Memanfaatkan pasukan Mongol untuk menghancurkan Jayakatwang" }, { key: "E", text: "Menyerahkan upeti tahunan kepada kerajaan bawahan" }],
+        correct: "D", explanation: "Raden Wijaya sangat cerdik memanfaatkan kedatangan pasukan Mongol untuk mengalahkan Jayakatwang, sebelum akhirnya berbalik mengusir Mongol."
+      },
+      {
+        category: "Singhasari & Majapahit", stimulus: stimulusSinghasari,
+        question: "24. Sumpah Palapa yang diucapkan oleh Mahapatih Gajah Mada bertujuan untuk...",
+        options: [{ key: "A", text: "Membangun candi besar di ibu kota" }, { key: "B", text: "Menjadikan seluruh masyarakat Jawa memeluk Hindu" }, { key: "C", text: "Mempersatukan wilayah Nusantara di bawah Majapahit" }, { key: "D", text: "Memusnahkan pasukan Mongol" }, { key: "E", text: "Mengembangkan sistem irigasi" }],
+        correct: "C", explanation: "Sumpah Palapa merupakan tekad kuat dari Mahapatih Gajah Mada untuk menyatukan seluruh wilayah Nusantara di bawah panji kekuasaan Majapahit."
+      },
+      {
+        category: "Singhasari & Majapahit", stimulus: stimulusSinghasari,
+        question: "25. Konflik internal yang melemahkan Kerajaan Majapahit dikenal dengan nama...",
+        options: [{ key: "A", text: "Peristiwa Bubat" }, { key: "B", text: "Pemberontakan Keta" }, { key: "C", text: "Ekspedisi Pamalayu" }, { key: "D", text: "Perang Ganter" }, { key: "E", text: "Perang Paregreg" }],
+        correct: "E", explanation: "Perang Paregreg adalah perang saudara berkepanjangan antara Wikramawardhana dan Wirabhumi yang menguras tenaga dan melemahkan Majapahit."
+      },
+      // Sunda dan Bali
+      {
+        category: "Sunda & Bali", stimulus: stimulusSunda,
+        question: "26. Naskah kuno peninggalan Kerajaan Sunda yang memuat norma bermasyarakat adalah...",
+        options: [{ key: "A", text: "Sanghyang Siksa Kandang Karesian" }, { key: "B", text: "Kakawin Arjunawiwaha" }, { key: "C", text: "Kitab Negarakretagama" }, { key: "D", text: "Babad Tanah Jawi" }, { key: "E", text: "Carita Parahyangan" }],
+        correct: "A", explanation: "Naskah Sanghyang Siksa Kandang Karesian peninggalan Sunda berisi pedoman moral dan etika bermasyarakat pada masanya."
+      },
+      {
+        category: "Sunda & Bali", stimulus: stimulusSunda,
+        question: "27. Komoditas ekspor utama Kerajaan Sunda yang terkenal berkualitas tinggi adalah...",
+        options: [{ key: "A", text: "Kapur barus" }, { key: "B", text: "Kayu cendana" }, { key: "C", text: "Lada hitam" }, { key: "D", text: "Cengkeh" }, { key: "E", text: "Gading gajah" }],
+        correct: "C", explanation: "Lada Sunda melalui Pelabuhan Banten dan Kelapa menjadi komoditas perdagangan utama yang sangat diminati pedagang-pedagang asing."
+      },
+      {
+        category: "Sunda & Bali", stimulus: stimulusSunda,
+        question: "28. Untuk menghadapi ancaman Demak dan Banten, Prabu Surawisesa menjalin kerja sama dengan bangsa...",
+        options: [{ key: "A", text: "Inggris" }, { key: "B", text: "Spanyol" }, { key: "C", text: "Portugis" }, { key: "D", text: "Belanda" }, { key: "E", text: "Tiongkok" }],
+        correct: "C", explanation: "Kerajaan Sunda Pajajaran menjalin aliansi dengan bangsa Portugis yang ditandai dengan pendirian prasasti Perjanjian Padrao."
+      },
+      {
+        category: "Sunda & Bali", stimulus: stimulusSunda,
+        question: "29. Sistem pengairan tradisional masyarakat Bali disebut...",
+        options: [{ key: "A", text: "Wanua" }, { key: "B", text: "Wisaya" }, { key: "C", text: "Subak" }, { key: "D", text: "Thani" }, { key: "E", text: "Watak" }],
+        correct: "C", explanation: "Sistem pengairan tradisional yang berbasis persawahan di Bali disebut Subak, tercatat keberadaannya dalam Prasasti Klungkung A."
+      },
+      {
+        category: "Sunda & Bali", stimulus: stimulusSunda,
+        question: "30. Kerajaan yang menaklukkan Bali pada tahun 1340 adalah...",
+        options: [{ key: "A", text: "Tarumanagara" }, { key: "B", text: "Demak" }, { key: "C", text: "Mataram" }, { key: "D", text: "Majapahit" }, { key: "E", text: "Sriwijaya" }],
+        correct: "D", explanation: "Kerajaan Majapahit berhasil menaklukkan Pulau Bali dalam rangka ekspansi penyatuan Nusantara pada era kepemimpinan Gajah Mada."
+      },
+      // Perubahan dan Keberlanjutan
+      {
+        category: "Perubahan & Keberlanjutan", stimulus: stimulusPerubahan,
+        question: "31. Wilayah administratif tingkat desa pada masa Jawa Kuno disebut...",
+        options: [{ key: "A", text: "Watak" }, { key: "B", text: "Kadatuan" }, { key: "C", text: "Bhumi" }, { key: "D", text: "Wanua" }, { key: "E", text: "Wisaya" }],
+        correct: "D", explanation: "Wanua merupakan unit pemukiman setingkat desa dalam struktur masyarakat pada masa Jawa Kuno."
+      },
+      {
+        category: "Perubahan & Keberlanjutan", stimulus: stimulusPerubahan,
+        question: "32. Batu tegak peninggalan zaman prasejarah (menhir) dimaknai ulang sebagai simbol kekuatan kosmik dewa...",
+        options: [{ key: "A", text: "Ganesha" }, { key: "B", text: "Brahma" }, { key: "C", text: "Wisnu" }, { key: "D", text: "Siwa" }, { key: "E", text: "Indra" }],
+        correct: "D", explanation: "Menhir (batu tegak) pada masa animisme-dinamisme kemudian diakulturasi dan dimaknai ulang sebagai simbol Lingga yang berkaitan dengan Dewa Siwa."
+      },
+      {
+        category: "Perubahan & Keberlanjutan", stimulus: stimulusPerubahan,
+        question: "33. Gelar \"raja gunung\" yang merujuk pada Dewa Siwa adalah...",
+        options: [{ key: "A", text: "Waprakeswara" }, { key: "B", text: "To Manurung" }, { key: "C", text: "Syailendra" }, { key: "D", text: "Jatinindra" }, { key: "E", text: "Sang Amurwabhumi" }],
+        correct: "C", explanation: "Syailendra (Saila = gunung, Indra = raja) secara harfiah berarti \"raja gunung\", sebuah gelar yang berkaitan erat dengan keagungan dewa."
+      },
+      {
+        category: "Perubahan & Keberlanjutan", stimulus: stimulusPerubahan,
+        question: "34. Pada masa Jawa Timur Kuno, kumpulan desa dalam satu wilayah disebut...",
+        options: [{ key: "A", text: "Wisaya" }, { key: "B", text: "Thani" }, { key: "C", text: "Dapur" }, { key: "D", text: "Kadatuan" }, { key: "E", text: "Keramaan" }],
+        correct: "A", explanation: "Wisaya merupakan wilayah administratif yang lebih besar yang membawahi dan mengoordinasikan beberapa desa (wanua/thani)."
+      },
+      {
+        category: "Perubahan & Keberlanjutan", stimulus: stimulusPerubahan,
+        question: "35. Persembahan lampu dan minyak pada masa Kutai menunjukkan bahwa masyarakat saat itu...",
+        options: [{ key: "A", text: "Memonopoli perdagangan laut" }, { key: "B", text: "Masih hidup berburu dan meramu" }, { key: "C", text: "Mengimpor semua barang dari India" }, { key: "D", text: "Ahli membuat kapal raksasa" }, { key: "E", text: "Menguasai keterampilan pertanian dan pertukangan" }],
+        correct: "E", explanation: "Adanya persembahan berupa barang olahan seperti minyak bumi menunjukkan kemajuan, di mana masyarakat telah menguasai keterampilan pertanian dan pertukangan."
+      },
+      // Sosial Budaya dan Sastra
+      {
+        category: "Sosial Budaya & Sastra", stimulus: stimulusSosbud,
+        question: "36. Golongan rohaniawan dalam sistem kasta Hindu disebut...",
+        options: [{ key: "A", text: "Sudra" }, { key: "B", text: "Waisya" }, { key: "C", text: "Paria" }, { key: "D", text: "Brahmana" }, { key: "E", text: "Ksatria" }],
+        correct: "D", explanation: "Kasta tertinggi dalam pelapisan sosial agama Hindu adalah golongan Brahmana, yang terdiri dari pendeta dan rohaniawan."
+      },
+      {
+        category: "Sosial Budaya & Sastra", stimulus: stimulusSosbud,
+        question: "37. Frasa \"Bhinneka Tunggal Ika\" terdapat dalam karya sastra...",
+        options: [{ key: "A", text: "Pararaton" }, { key: "B", text: "Kakawin Ramayana" }, { key: "C", text: "Kakawin Sutasoma" }, { key: "D", text: "Arjunawiwaha" }, { key: "E", text: "Nagarakretagama" }],
+        correct: "C", explanation: "Frasa ikonik yang bermakna \"berbeda-beda tetapi tetap satu\" ini dimuat dalam Kitab Kakawin Sutasoma karangan Mpu Tantular di era Majapahit."
+      },
+      {
+        category: "Sosial Budaya & Sastra", stimulus: stimulusSosbud,
+        question: "38. Sastra lisan masyarakat Sunda kuno dikenal dengan sebutan...",
+        options: [{ key: "A", text: "Babad" }, { key: "B", text: "Kakawin" }, { key: "C", text: "Suluk" }, { key: "D", text: "Wayang Gedok" }, { key: "E", text: "Carita Pantun" }],
+        correct: "E", explanation: "Kisah seperti Ciung Wanara dan Lutung Kasarung dibawakan sebagai bentuk sastra lisan masyarakat Sunda yang dikenal sebagai Carita Pantun."
+      },
+      {
+        category: "Sosial Budaya & Sastra", stimulus: stimulusSosbud,
+        question: "39. Agar pertunjukan Wayang Gedok mudah dipahami di luar Jawa, dalang biasanya...",
+        options: [{ key: "A", text: "Memadukan cerita dengan ajaran Islam" }, { key: "B", text: "Menerjemahkan dialog ke Sanskerta" }, { key: "C", text: "Meminta penjelasan bangsawan" }, { key: "D", text: "Mencampur bahasa Jawa dengan bahasa Melayu" }, { key: "E", text: "Mengganti nama tokoh" }],
+        correct: "D", explanation: "Sebagai sarana penyebaran budaya, dalang mencampur bahasa pengantar (Jawa) dengan bahasa Melayu (lingua franca) agar dapat dipahami masyarakat luas."
+      },
+      {
+        category: "Sosial Budaya & Sastra", stimulus: stimulusSosbud,
+        question: "40. Pencerita lisan dalam tradisi budaya Sunda disebut...",
+        options: [{ key: "A", text: "Sthapaka" }, { key: "B", text: "Pujangga" }, { key: "C", text: "Medu wayang" }, { key: "D", text: "Dalang" }, { key: "E", text: "Prepantun" }],
+        correct: "E", explanation: "Orang yang menjadi pencerita atau pelantun cerita dalam tradisi sastra lisan Carita Pantun di Sunda disebut dengan istilah Prepantun."
+      }
+    ];
+
+    // --- DATA SOAL URAIAN (5 SOAL SEJARAH HINDU-BUDDHA) ---
+    const essaysData = [
+      {
+        id: 1,
+        category: "Analisis Teori Sejarah",
+        question: "Jelaskan secara singkat perbedaan antara Teori Brahmana dan Teori Waisya terkait masuknya budaya Hindu-Buddha ke Nusantara!",
+        answerHTML: "<p><strong>Teori Brahmana (J.C. van Leur):</strong> Meyakini penyebaran Hindu-Buddha dilakukan oleh kaum Brahmana (pendeta) yang diundang oleh penguasa Nusantara, dibuktikan dari penemuan prasasti berbahasa Sanskerta dan huruf Pallawa.<br/><br/><strong>Teori Waisya (N.J. Krom):</strong> Meyakini penyebarannya dilakukan oleh para pedagang (Waisya) dari India yang datang berdagang, menetap, lalu menikah dengan perempuan lokal.</p>"
+      },
+      {
+        id: 2,
+        category: "Peninggalan Sejarah",
+        question: "Sebutkan isi dari Prasasti Tugu peninggalan Kerajaan Tarumanagara dan jelaskan maknanya bagi kehidupan masyarakat pada masa itu!",
+        answerHTML: "<p><strong>Isi Prasasti Tugu:</strong> Menceritakan perintah Raja Purnawarman untuk menggali Sungai Chandrabhaga dan Sungai Gomati sepanjang kurang lebih 12 km.<br/><br/><strong>Maknanya:</strong> Menunjukkan kepedulian raja terhadap rakyatnya. Proyek ini berfungsi ganda sebagai saluran pengairan (irigasi) persawahan, jalur transportasi perdagangan, sekaligus sebagai pencegah banjir, yang memajukan perekonomian masyarakat agraris Tarumanagara.</p>"
+      },
+      {
+        id: 3,
+        category: "Kejayaan Maritim",
+        question: "Mengapa Kerajaan Sriwijaya dapat berkembang pesat menjadi kerajaan maritim terbesar di Nusantara?",
+        answerHTML: "<ul class='list-decimal pl-5 space-y-1'><li><strong>Letak Strategis:</strong> Berada tepat di jalur persilangan pelayaran internasional (Selat Malaka dan Selat Sunda).</li><li><strong>Armada Laut yang Kuat:</strong> Memiliki kekuatan militer laut untuk mengamankan perairan dari perompak dan melindungi aktivitas perdagangan.</li><li><strong>Penguasaan Pelabuhan:</strong> Berhasil menaklukkan daerah-daerah pelabuhan saingan di sekitarnya sehingga memonopoli arus logistik dan pajak.</li></ul>"
+      },
+      {
+        id: 4,
+        category: "Tokoh & Peristiwa Sejarah",
+        question: "Jelaskan apa yang dimaksud dengan Sumpah Palapa dan siapakah tokoh yang mengucapkannya!",
+        answerHTML: "<p><strong>Sumpah Palapa</strong> adalah sumpah atau janji setia yang diucapkan oleh <strong>Mahapatih Gajah Mada</strong> pada masa pemerintahan Ratu Tribhuwana Tunggadewi (Kerajaan Majapahit).<br/><br/>Dalam sumpahnya, Gajah Mada berikrar tidak akan menikmati <em>palapa</em> (rempah-rempah/kesenangan duniawi/beristirahat) sebelum ia berhasil menaklukkan dan mempersatukan seluruh pulau dan kerajaan di Nusantara di bawah kekuasaan Majapahit.</p>"
+      },
+      {
+        id: 5,
+        category: "Akulturasi Budaya",
+        question: "Bagaimana bentuk akulturasi antara kebudayaan asli Nusantara (prasejarah/megalitikum) dengan kebudayaan Hindu-Buddha pada bangunan candi di Indonesia?",
+        answerHTML: "<p>Bentuk akulturasi terlihat jelas pada struktur arsitektur candi di Indonesia (misalnya Candi Borobudur).<br/><br/>Konsep dasarnya tetap mengadopsi budaya lokal zaman prasejarah Megalitikum, yaitu bentuk <strong>Punden Berundak</strong> (bertingkat-tingkat/terasering) sebagai tempat suci/pemujaan roh nenek moyang di tempat yang tinggi.<br/>Kemudian, bentuk lokal tersebut diperkaya dan dihias dengan ukiran, stupa, patung (arca), serta nilai-nilai teologis Hindu atau Buddha dari India.</p>"
+      }
+    ];
+
+    // --- STATE VARIABLES ---
+    let currentQIndex = 0;
+    let score = 0;
+    let selectedAnswer = null;
+    let isAnswered = false;
+    let showEssayAnswer = false;
+
+    // --- DOM ELEMENTS ---
+    const screens = {
+      start: document.getElementById('screen-start'),
+      quiz: document.getElementById('screen-quiz'),
+      result: document.getElementById('screen-result'),
+      essay: document.getElementById('screen-essay')
+    };
+
+    // Quiz Elements
+    const elCategory = document.getElementById('quiz-category');
+    const elProgressText = document.getElementById('quiz-progress-text');
+    const elProgressBar = document.getElementById('quiz-progress-bar');
+    const elStimulus = document.getElementById('quiz-stimulus');
+    const elQuestion = document.getElementById('quiz-question');
+    const elOptions = document.getElementById('quiz-options');
+    const elFeedbackContainer = document.getElementById('quiz-feedback-container');
+    const elFeedbackBox = document.getElementById('quiz-feedback-box');
+    const elFeedbackIcon = document.getElementById('quiz-feedback-icon');
+    const elFeedbackTitle = document.getElementById('quiz-feedback-title');
+    const elFeedbackText = document.getElementById('quiz-feedback-text');
+    const elNextBtn = document.getElementById('quiz-next-btn');
+
+    // Result Elements
+    const elResultScore = document.getElementById('result-score');
+    const elResultCorrect = document.getElementById('result-correct');
+    const elResultTotal = document.getElementById('result-total');
+    const elResultMessage = document.getElementById('result-message');
+    const elResultCircle = document.getElementById('result-circle');
+
+    // Essay Elements
+    const elEssayContainer = document.getElementById('essay-container');
+    const elEssayToggleBtn = document.getElementById('essay-toggle-btn');
+
+    // --- FUNCTIONS ---
+    function showScreen(screenName) {
+      Object.values(screens).forEach(s => s.classList.add('hidden'));
+      screens[screenName].classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function startQuiz() {
+      currentQIndex = 0;
+      score = 0;
+      selectedAnswer = null;
+      isAnswered = false;
+      showScreen('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questionsData[currentQIndex];
+      const progressPercent = ((currentQIndex + 1) / questionsData.length) * 100;
+
+      elCategory.textContent = q.category;
+      elProgressText.textContent = `Soal ${currentQIndex + 1} / ${questionsData.length}`;
+      elProgressBar.style.width = `${progressPercent}%`;
+      elStimulus.textContent = q.stimulus;
+      elQuestion.textContent = q.question;
+      
+      elNextBtn.innerHTML = currentQIndex === questionsData.length - 1 
+        ? `Selesaikan Pilihan Ganda <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>`
+        : `Soal Berikutnya <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>`;
+
+      renderOptions();
+      elFeedbackContainer.classList.add('hidden');
+    }
+
+    function renderOptions() {
+      const q = questionsData[currentQIndex];
+      elOptions.innerHTML = '';
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        
+        let btnClass = "w-full text-left p-4 rounded-xl border border-slate-600 bg-slate-700/40 hover:bg-orange-600/20 transition duration-200 flex items-start gap-4";
+        let letterClass = "flex-shrink-0 w-8 h-8 rounded-full bg-slate-600 text-white flex items-center justify-center font-bold text-sm";
+        
+        if (!isAnswered) {
+          btn.style.cursor = "pointer";
+          btn.onclick = () => selectOption(opt.key);
+        } else {
+          btn.disabled = true;
+          btnClass = "w-full text-left p-4 rounded-xl border flex items-start gap-4 opacity-60";
+          
+          if (opt.key === q.correct) {
+            btnClass = "w-full text-left p-4 rounded-xl border border-emerald-500 bg-emerald-900/40 flex items-start gap-4";
+            letterClass = "flex-shrink-0 w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-sm";
+          } else if (opt.key === selectedAnswer && selectedAnswer !== q.correct) {
+            btnClass = "w-full text-left p-4 rounded-xl border border-rose-500 bg-rose-900/40 flex items-start gap-4";
+            letterClass = "flex-shrink-0 w-8 h-8 rounded-full bg-rose-500 text-white flex items-center justify-center font-bold text-sm";
+          }
+        }
+
+        btn.className = btnClass;
+        btn.innerHTML = `
+          <span class="${letterClass}">${opt.key}</span>
+          <span class="pt-1 text-slate-200">${opt.text}</span>
+        `;
+        elOptions.appendChild(btn);
+      });
+    }
+
+    function selectOption(key) {
+      if (isAnswered) return;
+      isAnswered = true;
+      selectedAnswer = key;
+
+      const q = questionsData[currentQIndex];
+      const isCorrect = (key === q.correct);
+
+      if (isCorrect) score++;
+
+      renderOptions(); // Re-render to show colors
+      showFeedback(isCorrect, q.explanation);
+    }
+
+    function showFeedback(isCorrect, explanation) {
+      elFeedbackContainer.classList.remove('hidden');
+      
+      if (isCorrect) {
+        elFeedbackBox.className = "p-6 rounded-2xl border bg-emerald-900/30 border-emerald-500/50 text-emerald-100 mb-6";
+        elFeedbackIcon.innerHTML = `<svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+        elFeedbackTitle.textContent = "Jawaban Kamu Tepat!";
+      } else {
+        elFeedbackBox.className = "p-6 rounded-2xl border bg-rose-900/30 border-rose-500/50 text-rose-100 mb-6";
+        elFeedbackIcon.innerHTML = `<svg class="w-7 h-7 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+        elFeedbackTitle.textContent = "Jawaban Kamu Kurang Tepat";
+      }
+
+      elFeedbackText.innerHTML = `<strong class="font-semibold">Pembahasan:</strong> ${explanation}`;
+    }
+
+    function handleNextQuestion() {
+      if (currentQIndex < questionsData.length - 1) {
+        currentQIndex++;
+        selectedAnswer = null;
+        isAnswered = false;
+        renderQuestion();
+      } else {
+        showResultScreen();
+      }
+    }
+
+    function showResultScreen() {
+      const total = questionsData.length;
+      const finalScore = Math.round((score / total) * 100);
+      
+      elResultScore.textContent = finalScore;
+      elResultCorrect.textContent = score;
+      elResultTotal.textContent = total;
+      
+      elResultCircle.setAttribute('stroke-dasharray', `${finalScore}, 100`);
+
+      if (finalScore >= 80) {
+        elResultMessage.textContent = "Luar biasa! Pemahaman sejarah kamu sangat mantap.";
+      } else if (finalScore >= 60) {
+        elResultMessage.textContent = "Kerja bagus! Sedikit lagi menguasai keseluruhan materi kerajaan ini.";
+      } else {
+        elResultMessage.textContent = "Terus semangat belajar! Yuk pelajari lagi materi Kerajaan Hindu-Buddha.";
+      }
+
+      showScreen('result');
+    }
+
+    function goToEssay() {
+      showEssayAnswer = false;
+      renderEssays();
+      showScreen('essay');
+    }
+
+    function renderEssays() {
+      elEssayToggleBtn.textContent = showEssayAnswer ? 'Sembunyikan Kunci Jawaban' : 'Lihat Kunci Jawaban';
+      elEssayContainer.innerHTML = '';
+
+      essaysData.forEach((essay, index) => {
+        const div = document.createElement('div');
+        div.className = "bg-slate-800 border border-slate-700 rounded-xl p-6 md:p-8 shadow-md";
+        
+        let answerBlock = '';
+        if (showEssayAnswer) {
+          answerBlock = `
+            <div class="mt-6 p-5 bg-orange-900/20 border border-orange-500/30 rounded-lg animate-fade-in-up">
+              <h4 class="font-bold text-orange-300 mb-2 flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Referensi Jawaban:
+              </h4>
+              <div class="text-slate-300 text-sm md:text-base space-y-2">
+                ${essay.answerHTML}
+              </div>
+            </div>
+          `;
+        }
+
+        div.innerHTML = `
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center font-bold text-orange-300">
+              ${index + 1}
+            </div>
+            <div class="w-full">
+              <span class="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2 block">${essay.category}</span>
+              <p class="text-lg leading-relaxed text-slate-100 whitespace-pre-wrap">${essay.question}</p>
+              
+              <div class="mt-4">
+                <textarea class="w-full bg-slate-900 border border-slate-600 rounded-lg p-4 text-slate-200 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 placeholder-slate-500 min-h-[120px]" placeholder="Ketik jawaban kamu di sini untuk latihan mandiri..."></textarea>
+              </div>
+              
+              ${answerBlock}
+            </div>
+          </div>
+        `;
+        
+        elEssayContainer.appendChild(div);
+      });
+    }
+
+    function toggleEssayAnswers() {
+      showEssayAnswer = !showEssayAnswer;
+      renderEssays();
+    }
+
+    function goHome() {
+      showScreen('start');
+    }
+  </script>
+</body>
+</html>
